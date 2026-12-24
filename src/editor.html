@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anime Cut VN · Phòng dựng</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101218;color:#f3f4f7;font:14px/1.5 "Segoe UI",sans-serif;--line:#30343f;--a:#b0eed1;--dim:#abb2c3}
+button,input,select,textarea{font:inherit;border:1px solid var(--line);color:inherit;background:#232732;border-radius:8px;padding:9px 12px;min-width:0}input,select,textarea{background:#11141c;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--a)}textarea{width:100%;resize:vertical}
+button{cursor:pointer;font-weight:600}button:hover{background:#313746;border-color:#555c6c}button:disabled{opacity:.5;cursor:progress}.primary{background:var(--a);color:#112920;border-color:transparent}.primary:hover{background:#d2ffe8}h1,h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:-.4px}h3{font-size:14px}
+header,.bar,.row,.spread,.toolbar,.field,.logo{display:flex;align-items:center;gap:9px}.spread,header{justify-content:space-between}header{padding:20px 3.5%;border-bottom:1px solid var(--line)}.logo{font-weight:700;font-size:19px;letter-spacing:-.6px}.logo svg{width:34px}.logo span{color:var(--a)}.sub,small,label{font-size:13px;color:var(--dim)}.sub{font-weight:400;letter-spacing:0}b{font-weight:600}.tag{padding:4px 9px;background:#22332f;border-radius:25px;color:#bcf7db;font-size:12px;white-space:nowrap}
+main{width:min(1510px,94%);margin:24px auto 100px;display:grid;grid-template-columns:minmax(318px,350px) minmax(0,1fr);gap:18px}.box{border:1px solid var(--line);background:#191c24;border-radius:14px;padding:19px}aside,.stack{display:flex;flex-direction:column;gap:15px}section .box+.box{margin-top:16px}.field{margin-top:7px}.field input:first-child,.flex,.row>input:first-child{flex:1;min-width:0}.field button{white-space:nowrap;padding:9px 11px}.field input[type=number]{width:67px}.mt{margin-top:14px}.wide{width:100%}.bar{flex-wrap:wrap}.step{color:var(--a);font:600 12px Consolas;letter-spacing:1px}.sp{margin:9px 0 15px}.muted{color:var(--dim)}
+#clips{display:flex;flex-direction:column;gap:8px;margin-top:15px}.clip{border:1px solid var(--line);background:#12151d;border-radius:10px;display:grid;grid-template-columns:24px 105px minmax(0,1fr) 78px 28px;gap:10px;align-items:center;padding:10px;cursor:pointer}.clip.sel{border-color:var(--a);background:#1a2928}.clip input,.clip textarea{padding:7px}.clip textarea{display:block;background:transparent;border:1px solid transparent;height:61px;resize:vertical}.clip textarea:focus{border-color:#616f73}.clip small{font-size:11px}.clip img,.slot{width:105px;height:61px;object-fit:cover;border-radius:6px;display:block}.slot{display:grid;place-items:center;background:#282e39;color:#b3bbcf;font-size:12px}.del{padding:5px;background:transparent;border-color:transparent;color:#c4c9d2}#results{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:15px}.card{text-align:left;padding:0;overflow:hidden;background:#141820;position:relative}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.card div{padding:10px}.card b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.chosen{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}.card .stamp{position:absolute;top:6px;left:6px;background:#14171ecc;color:#fff;padding:2px 6px;border-radius:4px;font:12px Consolas}.focus{flex-wrap:wrap;margin-top:13px;border-radius:9px;background:#10141d;padding:10px}.focus input[type=number]{width:96px}.focus input[type=range]{width:108px;vertical-align:middle;accent-color:var(--a)}.blank{padding:24px 14px;background:#12151c;border:1px dashed #3b414e;text-align:center;color:var(--dim);border-radius:10px}.blank strong{color:white;display:block;font-size:16px;margin-bottom:6px}footer{position:fixed;bottom:0;left:0;width:100%;padding:12px 3.5%;border-top:1px solid var(--line);background:#151821f5;z-index:20}#status{word-break:break-word;max-height:86px;overflow:auto}#status.error{color:#ffaf92}#status.busy{color:var(--a)}dialog{background:#181b23;color:white;border:1px solid #474e5b;width:min(700px,94%);border-radius:15px;padding:19px}dialog::backdrop{background:#000b}video{display:block;max-width:100%;max-height:70vh;margin:14px auto}#info{overflow-wrap:anywhere}#raw{min-height:150px}.pill{font-size:12px;color:var(--a)}[hidden]{display:none!important}#query{flex:1}.toolbar{flex-wrap:wrap}.toolbar button{white-space:nowrap}.tiny{font-size:12px;padding:6px 9px}.count{font:14px Consolas;color:var(--a)}
+@media(max-width:1030px){main{grid-template-columns:302px minmax(0,1fr)}.box{padding:14px}.clip{grid-template-columns:20px 70px minmax(0,1fr) 64px 25px;gap:5px}.clip img,.slot{width:70px;height:54px}.sub{display:none}.toolbar{gap:6px}}@media(max-width:860px){main{display:block}aside{margin-bottom:17px}header{align-items:start;flex-wrap:wrap}.logo{white-space:nowrap}.row{flex-wrap:wrap}}
+#clips{max-height:420px;overflow-y:auto;scrollbar-color:#505565 transparent}.clip{min-height:83px}.clip.suggest{border-color:#c39852}.clip.suggest .count{color:#f8ca82}.clip.suggest.sel{background:#322716}
+</style>
+<header><div class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#b0eed1"/><path d="M9 28 19 11H24L14 28ZM20 28 27 16 33 28Z" fill="#172923"/></svg>Anime Cut <span>VN</span><span class="sub"> &nbsp; / &nbsp; Phòng dựng</span></div><div class="toolbar"><button id="demo">Mở bản mẫu</button><button id="load">Mở dự án</button><button id="save">Lưu dự án</button><button class="primary" id="export">Xuất MP4 &nbsp; ↗</button></div></header>
+<main>
+<aside>
+<div class="box"><div class="spread"><h2>Thư viện phim</h2><span class="tag" id="count">Trên máy</span></div><p class="muted sp">Quét một tập hoặc cả thư mục. Ảnh xem trước được lưu trên máy cho lần sau.</p>
+<div class="row"><button id="folder" class="flex">Thư mục</button><button class="flex" id="film">Chọn phim</button></div>
+<div class="field"><input id="source" placeholder="Đường dẫn phim hoặc thư mục"></div>
+<div class="field"><select id="step" class="flex"><option value="2">Thường · 2 giây</option><option value="1">Kỹ · 1 giây</option><option value=".5">Rất kỹ · 0,5 giây</option></select><button id="scan">Quét phim</button></div></div>
+<div class="box"><div class="spread"><h2>Âm thanh</h2><small>Chỉnh dB</small></div><p class="muted sp">Âm gốc của phim được tắt. Nhạc tự hạ khi có giọng đọc.</p>
+<div id="audio"></div><div class="spread mt"><label for="sfx_at">Hiệu ứng bắt đầu ở giây</label><input id="sfx_at" style="width:72px" type="number" min="0" step=".1" value="0"></div>
+<button id="align" class="wide mt">Căn câu theo giọng Việt</button></div>
+<div class="box"><div class="spread"><h2>Khung hình</h2><span class="count">9∶16</span></div>
+<select id="style" class="mt wide"><option value="large">Bo góc lớn · Cận cảnh</option><option value="compact">Bo góc nhỏ · Kể chuyện</option></select>
+<p class="muted mt">1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; H.264</p>
+<button class="mt wide" id="open">Mở thư mục thành phẩm</button></div>
+</aside>
+<section>
+<div class="box"><div class="spread"><div><div class="step">01 &nbsp; KỊCH BẢN</div><h2 id="summary">Bảng dựng</h2></div><div class="bar"><button id="paste">Dán kịch bản</button><button id="add">＋ Thêm câu</button></div></div>
+<div class="spread mt"><button id="auto" class="tiny">Gợi ý tất cả dòng trống</button><span class="muted" id="waiting"></span></div><div id="clips"></div>
+<p class="muted mt">Mỗi dòng dùng một cảnh. Thêm dấu <b style="color:#fff">|</b> trong câu để đổi phụ đề mà vẫn giữ cảnh.</p></div>
+<div class="box"><div class="spread"><div><div class="step">02 &nbsp; CHỌN CẢNH</div><h2 id="line">Tìm cho dòng 01</h2></div><button id="preview">▷ &nbsp; Xem đoạn đã chọn</button></div>
+<div class="row mt"><select id="mode"><option value="text">Mô tả</option><option value="image">Ảnh mẫu</option><option value="line">Câu thoại</option></select><input id="query" placeholder="Cô gái cầm ô ở sân ga dưới mưa"><button id="pic" hidden>Chọn ảnh</button><button id="find" class="primary">Tìm cảnh</button></div>
+<div class="spread mt"><label><input type="checkbox" id="long" checked> Chỉ hiện cảnh đủ dài</label><span class="pill" id="picked"></span></div>
+<div class="row focus" id="adjust" hidden><button class="primary tiny" id="lock" hidden>Khóa cảnh này</button><label>Giây vào &nbsp;<input type="number" id="start" step=".01" min="0" placeholder="Tự động"></label><label>Vị trí cắt &nbsp; Trái <input type="range" id="focus" step=".01" min="0" max="1"> Phải</label><button class="tiny" id="unlock">Bỏ chọn</button></div>
+<div id="results"></div>
+<div class="blank" id="help"><strong>Tìm đúng khoảnh khắc</strong>Mô tả những gì nhìn thấy hoặc chọn ảnh chụp từ phim.<br>Bấm vào ảnh để khóa cảnh cho dòng đang chọn.</div>
+</div>
+</section>
+</main>
+<footer class="spread"><div id="status">Sẵn sàng. Chọn một tập phim hoặc cả thư mục để bắt đầu.</div><span class="tag" id="total">0,0 giây</span></footer>
+<dialog id="viewer"><div class="spread"><h2 id="vtitle">Xem trước</h2><button onclick="this.closest('dialog').close()">Đóng</button></div><video controls playsinline></video><p id="info" class="muted"></p></dialog>
+<dialog id="writer"><h2>Dán kịch bản</h2><p class="muted sp">Mỗi dòng là một cảnh. Bạn có thể ghi mô tả sau hai dấu gạch chéo. Nút thay thế sẽ tạo bảng dựng mới.</p><textarea id="raw" placeholder="Mình lỡ chuyến tàu sớm. // Cô gái cầm ô đứng ở sân ga&#10;Rồi mình nhìn ra biển. // Bình minh trên biển"></textarea><div class="bar mt"><button onclick="this.closest('dialog').close()">Hủy</button><button id="append">Thêm vào cuối</button><button id="replace" class="primary">Thay bảng dựng</button></div></dialog>
+<script>
+const $=s=>document.getElementById(s), fmt=n=>String(n).padStart(2,'0'), clock=t=>fmt(Math.floor(t/3600))+':'+fmt(Math.floor(t%3600/60))+':'+fmt(Math.floor(t%60))+'.'+Math.floor(t*10)%10
+let clips=[],sel=0,busy=false,ready=false,found=[],audioKeys=['voice','music','sfx'],fields=['source','style','step','sfx_at',...audioKeys,...audioKeys.map(k=>k+'_db')]
+function say(s,cls=''){$('status').textContent=s;$('status').className=cls}
+function blank(text='',query=''){return {text,query,seconds:Math.round(Math.max(1.8,text.split(/\s+/).length/3.5)*10)/10,focus:.5,mode:'text'}}
+function state(){let p=Object.fromEntries(fields.map(k=>[k,$(k).value.trim().replace(/^"|"$/g,'')]));p.step=+p.step;return {...p,clips}}
+async function call(op,params={}){
+ let r=await fetch(op,{method:'POST',headers:{'Content-Type':'application/json','X-Editor':'local'},body:JSON.stringify(params)})
+ let data=await r.json();if(!r.ok)throw Error(data.error||'Lỗi xử lý');return data
+}
+async function task(fn){
+ if(busy)return;busy=true;document.querySelector('main').inert=true;document.querySelector('header').inert=true;say('Đang xử lý…','busy')
+ try{await fn()}catch(e){say(e.message,'error')}finally{busy=false;document.querySelector('main').inert=false;document.querySelector('header').inert=false}
+}
+async function heartbeat(){try{let a=await (await fetch('status')).json();$('demo').hidden=!a.demo;if(busy)say(a.status,'busy')}catch{say('Mất kết nối. Mở lại Anime Cut VN.','error')}}
+heartbeat();setInterval(heartbeat,1800)
+function pick(k,id){return task(async()=>{let {path}=await call('pick',{kind:k});if(path){$(id).value=path;$(id).dispatchEvent(new Event('input'))}say(path?'Đã chọn '+path:'Đã hủy')})}
+for(let [i,k] of audioKeys.entries()){
+ const box=document.createElement('div');box.className='mt'
+ box.innerHTML='<label>'+['Giọng đọc','Nhạc nền','Hiệu ứng / âm nền'][i]+'</label><div class="field"><input placeholder="Chưa chọn" id="'+k+'"><button>Chọn</button><input type="number" title="Tăng giảm dB" min="-50" max="16" value="0" id="'+k+'_db"></div>'
+ box.querySelector('button').onclick=()=>pick('file',k);$('audio').append(box)
+}
+$('folder').onclick=()=>pick('folder','source');$('film').onclick=()=>pick('file','source');$('pic').onclick=()=>pick('file','query')
+function reset(){ready=false;found=[];clips.forEach(c=>{delete c.id;delete c.in});$('count').textContent='Cần quét';draw()}
+$('source').oninput=reset;$('step').onchange=reset
+function summary(){
+ let total=clips.reduce((s,c)=>s+Number(c.seconds),0);$('total').textContent=total.toFixed(1).replace('.',',')+' giây'
+ $('summary').textContent=clips.filter(c=>c.id&&!c.pending).length+' / '+clips.length+' cảnh đã chọn'
+ let n=clips.filter(c=>c.pending&&c.id).length;$('waiting').textContent=n?n+' cảnh viền vàng chờ duyệt':''
+}
+function draw(){
+ if(!clips.length)clips.push(blank());sel=Math.min(Math.max(sel,0),clips.length-1)
+ $('clips').replaceChildren()
+ clips.forEach((c,i)=>{
+ const el=document.createElement('div');el.className='clip'+(sel===i?' sel':'')+(c.pending&&c.id?' suggest':'')
+ el.innerHTML='<b class="count">'+fmt(i+1)+'</b><div class="slot">Chọn cảnh</div><textarea placeholder="Nhập lời đọc…"></textarea><label>Giây<input class="wide" type="number" min=".2" step=".1"></label><button class="del" title="Xóa câu">×</button>'
+ if(c.id&&ready){let im=document.createElement('img');im.src='pic/'+c.id;el.querySelector('.slot').replaceWith(im)}
+ const t=el.querySelector('textarea'),n=el.querySelector('input');t.value=c.text||'';n.value=c.seconds
+ t.oninput=()=>c.text=t.value;n.oninput=()=>{c.seconds=+n.value;summary()}
+ el.querySelector('button').onclick=e=>{e.stopPropagation();clips.splice(i,1);found=[];draw()}
+ function choose(){if(sel===i)return;sel=i;found=[];document.querySelectorAll('.clip').forEach((l,j)=>l.classList.toggle('sel',j===sel));details()}
+ el.onclick=choose;t.onfocus=choose;n.onfocus=choose;$('clips').append(el)})
+ summary();details();let node=$('clips').children[sel];if(node){let box=$('clips'),a=node.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.bottom>b.bottom)box.scrollTop+=a.bottom-b.bottom;if(a.top<b.top)box.scrollTop-=b.top-a.top}
+}
+function details(){
+ let c=clips[sel];$('line').textContent='Tìm cho dòng '+fmt(sel+1);$('mode').value=c.mode||'text';$('query').value=c.query||'';$('pic').hidden=c.mode!=='image';$('start').value=c.in??'';$('focus').value=c.focus??.5
+ $('adjust').hidden=!c.id;$('lock').hidden=!c.pending;$('picked').textContent=c.id?(c.pending?'Chờ xem và khóa':'✓ Đã khóa cảnh'):'Chưa chọn';$('results').replaceChildren();$('help').hidden=!!found.length
+ for(let r of found){let card=document.createElement('button');card.className='card'+(r.id===c.id?' chosen':'')
+ card.innerHTML='<img><span class="stamp"></span><div><b></b><small></small></div>';card.querySelector('img').src='pic/'+r.id
+ card.querySelector('b').textContent=r.source.split(/[\\/]/).pop();card.querySelector('span').textContent=clock(r.at)
+ card.querySelector('small').textContent=(r.end-r.start).toFixed(2)+' giây · '+r.start+' – '+r.end;card.title=r.line||r.source
+ card.onclick=()=>{c.id=r.id;delete c.in;delete c.pending;draw();say('Đã khóa cảnh cho dòng '+(sel+1)+' · '+r.source+' · '+clock(r.at))}
+ $('results').append(card)}
+}
+$('unlock').onclick=()=>{delete clips[sel].id;delete clips[sel].in;draw()}
+$('lock').onclick=()=>{delete clips[sel].pending;let i=clips.findIndex(c=>c.pending&&c.id);if(i>=0)sel=i;found=[];draw();say(i<0?'Đã duyệt hết gợi ý.':'Đang chọn dòng '+(sel+1)+' để duyệt tiếp.')}
+$('auto').onclick=()=>task(async()=>{
+ if(!ready)await scan()
+ let used=new Set(clips.map(c=>c.id).filter(Boolean)),n=0
+ for(let c of clips){
+  if(c.id||!(c.query||c.text))continue
+  let r=await call('search',{q:c.query||c.text,kind:c.mode||'text',seconds:+c.seconds})
+  let choice=r.list.find(o=>!used.has(o.id))||r.list[0]
+  if(choice){c.id=choice.id;c.pending=true;used.add(c.id);n++}
+ }
+ let i=clips.findIndex(c=>c.pending&&c.id);if(i>=0)sel=i;found=[];draw()
+ say(n?'Đã gợi ý '+n+' cảnh. Xem từng đoạn rồi khóa cảnh phù hợp.':'Không có gợi ý mới. Kiểm tra mô tả và độ dài cảnh.')
+})
+$('focus').oninput=()=>clips[sel].focus=+$('focus').value
+$('start').oninput=()=>clips[sel].in=$('start').value
+$('mode').onchange=()=>{let c=clips[sel];c.mode=$('mode').value;c.query='';found=[];details()}
+$('query').oninput=()=>{clips[sel].query=$('query').value}
+$('query').onkeydown=e=>{if(e.key==='Enter')$('find').click()}
+$('add').onclick=()=>{clips.push(blank());sel=clips.length-1;found=[];draw();$('clips').lastChild.querySelector('textarea').focus()}
+$('paste').onclick=()=>$('writer').showModal()
+for(let op of ['append','replace'])$(op).onclick=()=>{
+ let add=$('raw').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{let [t,q]=line.split(/\s+\/\/\s+/);return blank(t,q)})
+ if(!add.length)return;if(op==='replace'||(clips.length===1&&!clips[0].id&&!clips[0].text))clips=[];sel=clips.length;clips.push(...add);found=[];draw();$('writer').close()}
+async function scan(){
+ let data=state();if(!data.source)throw Error('Chọn phim hoặc thư mục trước.')
+ ready=false;let r=await call('scan',{source:data.source,step:data.step,ids:clips.map(c=>c.id).filter(Boolean)})
+ clips.forEach(c=>{if(!r.valid.includes(c.id)){delete c.id;delete c.in}})
+ ready=true;$('count').textContent=r.count+' ảnh';found=[];draw();say('Đã quét xong. Chọn dòng rồi tìm cảnh.')
+}
+$('scan').onclick=()=>task(scan)
+$('find').onclick=()=>task(async()=>{
+ if(!ready)await scan();let c=clips[sel];let q=c.query||c.text||'';if(c.mode==='image'&&!c.query)throw Error('Hãy chọn ảnh mẫu.')
+ let r=await call('search',{q,kind:c.mode||'text',seconds:$('long').checked?c.seconds:0});found=r.list;details();say(found.length?'Chọn ảnh để khóa cảnh. Mốc trên ảnh là thời điểm trong phim.':'Không có kết quả. Thử bỏ lọc độ dài, rút ngắn câu hoặc đổi từ khóa.')
+})
+for(let op of ['demo','load'])$(op).onclick=()=>task(async()=>{
+ let path=op==='demo'?'':(await call('pick',{kind:'file'})).path;if(op==='load'&&!path)return say('Đã hủy')
+ let p=(await call('load',{demo:op==='demo',path})).project
+ if(!p||!Array.isArray(p.clips)||!p.source)throw Error('Tệp dự án không hợp lệ.')
+ for(let k of fields)$(k).value=(k==='step'&&+p[k]===.5)?'.5':p[k]??(k==='style'?'large':k==='step'?'2':k.endsWith('_db')||k==='sfx_at'?0:'')
+ clips=p.clips;sel=0;ready=false;found=[];draw();await scan();say('Đã mở dự án. '+(p.voice?'Đã gắn giọng đọc.':'Chưa có giọng đọc.')+' Bấm vào một dòng để xem hình.')
+})
+$('save').onclick=()=>task(async()=>say('Đã lưu '+(await call('save',state())).path))
+$('open').onclick=()=>task(async()=>{await call('open');say('Đã mở thư mục thành phẩm.')})
+$('align').onclick=()=>task(async()=>{
+ let p=state();if(!p.voice||clips.some(c=>!c.text))throw Error('Chọn bản thu giọng riêng và nhập đủ lời đọc.')
+ let a=await call('align',p);clips.forEach((c,i)=>c.seconds=a.seconds[i]);draw();say('Đã căn theo giọng. Độ khớp văn bản '+a.match+'%. Kiểm tra lại cảnh và thời lượng.')
+})
+function play(r,title,info){$('vtitle').textContent=title;$('info').textContent=info;let v=document.querySelector('video');v.src=r.url;$('viewer').showModal();v.play().catch(()=>{});say(info)}
+$('viewer').onclose=()=>document.querySelector('video').pause()
+$('preview').onclick=()=>task(async()=>{
+ let c=clips[sel];if(!c.id)throw Error('Chọn ảnh cho dòng này trước.');let r=await call('preview',c);play(r,'Đoạn phim gốc · Tắt tiếng',r.name+' · Giây vào '+r.start+' · Phạm vi '+r.begin+' – '+r.end+' giây')
+})
+$('export').onclick=()=>task(async()=>{if(!ready)throw Error('Cần quét phim trước.');let p=state();if(!p.voice&&clips.some(c=>c.text)&&!confirm('Chưa có giọng đọc. Xuất video chỉ có hình, chữ và âm thanh đã chọn?'))return say('Hãy gắn tệp Giọng đọc trước khi xuất.');let r=await call('render',p);play(r,'Video đã xuất',r.path)})
+draw()
+</script></html>
